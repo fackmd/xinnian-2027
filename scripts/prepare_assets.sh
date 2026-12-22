@@ -17,7 +17,11 @@ if [ ! -s web/fonts/zcool-kuaile.woff2 ]; then
     -o web/fonts/zcool-kuaile.woff2 || echo "字体下载失败，将使用系统字体回退"
 fi
 
-python3 -c "import PIL" >/dev/null 2>&1 || pip install --quiet pillow
+if ! python3 -c "import PIL" >/dev/null 2>&1; then
+  python3 -m pip install --quiet --break-system-packages pillow \
+    || python3 -m pip install --quiet pillow \
+    || pip install --quiet pillow
+fi
 python3 scripts/make_icons.py
 
 rm -rf android/app/src/main/assets/www
